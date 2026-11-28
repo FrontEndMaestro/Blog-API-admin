@@ -1,0 +1,19 @@
+.small {
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  border: 3px solid black;
+
+  border-top: 3px solid white;
+  animation: loading 1s ease infinite;
+}
+
+@keyframes loading {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
