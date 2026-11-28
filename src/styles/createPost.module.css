@@ -1,0 +1,193 @@
+.container > header {
+  padding: 10px 20px;
+  border-bottom: 1px solid rgb(215, 213, 213);
+}
+
+.container > header > button {
+  background-color: black;
+  width: 110px;
+  color: white;
+  border: none;
+  padding: 7px 30px;
+  border-radius: 5px;
+  margin-right: 10px;
+  transition: all 0.2s ease-out;
+  display: flex;
+  justify-content: center;
+}
+
+header > button:hover {
+  cursor: pointer;
+  scale: 1.1;
+}
+
+.container {
+  flex: 5;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-wrapper {
+  display: flex;
+  height: 100%;
+}
+
+.content-wrapper > section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  flex: 4;
+}
+
+.content-wrapper > aside {
+  flex: 1;
+  background-color: #f3f4f4;
+  height: 100%;
+  border-left: 1px solid rgb(216, 214, 214);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title-input {
+  height: 10%;
+  background-color: #f7f7f5;
+  border: none;
+  outline: none;
+  margin-right: auto;
+  font-size: 50px;
+  font-weight: 700;
+  color: #c5bbbc;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.title-input::placeholder {
+  color: #c5bbbc;
+}
+
+.tox-editor-header {
+  box-shadow: none;
+  background-color: coral;
+}
+
+.content-wrapper > aside > input {
+  opacity: 0;
+  height: fit-content;
+  width: 100%;
+}
+
+.content-wrapper > aside > label {
+  background-color: white;
+  color: black;
+  height: fit-content;
+  border: 2px solid rgb(221, 221, 226);
+  padding: 10px 10px;
+  border-radius: 5px;
+  transition: all 0.2s ease-in-out;
+  width: 100%;
+  height: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed rgb(193, 192, 192);
+  background-color: rgb(234, 233, 233);
+  color: rgb(69, 69, 69);
+}
+
+.content-wrapper > aside > label:hover {
+  cursor: pointer;
+  border: 2px dashed rgb(119, 119, 119);
+}
+
+.content-wrapper > aside > label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.icons-wrapper {
+  display: flex;
+  margin-top: auto;
+  margin-bottom: 40px;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.9rem;
+  font-weight: 500;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.icons-wrapper input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 12px;
+  border: 2px solid black;
+  position: relative;
+  transition: all 0.4s ease-in-out;
+}
+
+.icons-wrapper input::before {
+  height: 16px;
+  width: 16px;
+  border-radius: 9px;
+  background-color: black;
+  content: "";
+  position: absolute;
+  top: 2.5px;
+  left: 8%;
+  transition: all 0.4s ease-in-out;
+}
+
+.icons-wrapper input:hover {
+  cursor: pointer;
+}
+
+.icons-wrapper input:checked::before {
+  left: 55%;
+  background-color: white;
+  transition: all 0.4s ease-in-out;
+}
+
+.icons-wrapper input:checked {
+  background-color: black;
+}
+
+.cloud-icon {
+  content: url(https://api.iconify.design/et:upload.svg);
+}
+
+.content-wrapper > aside > h2 {
+  font-size: 1em;
+  font-weight: 500;
+  margin-right: auto;
+  margin-bottom: 10px;
+}
+
+.file-display {
+  content: "";
+  max-width: 100%;
+  text-overflow: clip;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  padding: 10px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.border {
+  border: 2px solid black;
+}
+
+.preview {
+  width: 100%;
+  object-fit: contain;
+}
