@@ -1,0 +1,43 @@
+.status {
+  background-color: black;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.title {
+  text-align: start;
+  padding-left: 20px;
+}
+
+.icons {
+  color: rgb(101, 101, 101);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.actions > button:hover {
+  scale: 1.2;
+  cursor: pointer;
+}
+
+.actions > button {
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease-out;
+  background: none;
+}
+
+.actions > button:first-child > svg:hover {
+  color: rgb(79, 79, 245);
+}
+
+.actions > button:last-child > svg:hover {
+  color: rgb(245, 69, 69);
+}
