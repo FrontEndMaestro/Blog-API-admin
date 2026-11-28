@@ -3,6 +3,8 @@ import styles from "../styles/posts.module.css";
 import endPoints from "../api/config";
 import { PostRow } from "./PostRow";
 import { Link } from "react-router";
+import { getJwt, getUserId } from "../api/localStorage";
+import { Login } from "./Login";
 
 function Posts() {
   const [data, setData] = useState([]);
@@ -13,7 +15,7 @@ function Posts() {
     async function fetchData() {
       try {
         const response = await fetch(
-          import.meta.env.VITE_BASE_URL + endPoints.getAllPosts,
+          import.meta.env.VITE_BASE_URL + endPoints.getUserPost(getUserId()),
           {
             signal: abortController.signal,
           },
@@ -22,8 +24,8 @@ function Posts() {
           throw new Error("Server Error");
         }
         const data = await response.json();
-        setData(data);
-        console.log(data);
+        setData(data.posts);
+        console.log(data.posts);
         setLoading(false);
       } catch (error) {
         console.log(error);
@@ -67,7 +69,14 @@ function Posts() {
           </thead>
           <tbody>
             {data.map((post) => {
-              return <PostRow key={post.id} post={post}></PostRow>;
+              return (
+                <PostRow
+                  key={post.id}
+                  post={post}
+                  data={data}
+                  setData={setData}
+                ></PostRow>
+              );
             })}
           </tbody>
         </table>
