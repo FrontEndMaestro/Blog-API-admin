@@ -2,15 +2,17 @@ import "./App.css";
 import { Outlet } from "react-router";
 import { SideBar } from "./components/SideBar";
 import { getJwt } from "./api/localStorage";
-import { Login } from "./components/Login";
+import { Navigate } from "react-router";
 import { useState } from "react";
-
 function App() {
-  if (getJwt() == null) return <Login />;
+  const [loggedIn, setLoggedIn] = useState(() =>
+    getJwt() != null ? true : false,
+  );
+  if (!loggedIn) return <Navigate to="/login" />;
 
   return (
     <>
-      <SideBar />
+      <SideBar setLoggedIn={setLoggedIn} />
       <Outlet />
     </>
   );

@@ -21,9 +21,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  height: 100%;
 }
 
-.side-bar a {
+.side-bar a,
+.log-out {
   display: flex;
   width: 70%;
   gap: 10px;
@@ -35,11 +37,24 @@
   transition: all 0.2s ease-out;
 }
 
-.side-bar a:hover {
+.side-bar a:hover,
+.log-out:hover {
   background-color: rgb(31, 31, 31);
   scale: 1.1;
 }
 
 .side-bar a:last-child {
   margin-top: 100%;
+}
+.log-out {
+  background-color: black;
+  color: white;
+  border: none;
+  margin-top: auto;
+  font-weight: 500;
+  transition: all 0.2s ease-out;
+}
+
+.log-out:hover {
+  cursor: pointer;
 }
