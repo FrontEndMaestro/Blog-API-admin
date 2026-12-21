@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router";
+import {  useParams } from "react-router";
 import { Fragment, useEffect, useState } from "react";
 import endPoints from "../api/config";
 import styles from "../styles/displayPost.module.css";
@@ -10,7 +10,6 @@ function DisplayPost() {
   const [loading, setLoading] = useState(true);
   const { postId, commentId } = useParams();
 
-  const navigate = useNavigate();
 
   useEffect(() => {
     let ignore = false;

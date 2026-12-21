@@ -1,44 +1,12 @@
-import { useEffect, useState } from "react";
+import {  useState } from "react";
 import styles from "../styles/posts.module.css";
 import { PostRow } from "./PostRow";
 import { Link, useLoaderData } from "react-router";
 
-import fetchData from "../api/fetchPosts";
-
 function Posts() {
   const postData = useLoaderData();
   const [data, setData] = useState(postData);
-  // const [loading, setLoading] = useState(true);
-
-  /* useEffect(() => {
-    const abortController = new AbortController();
-    fetchData(abortController, setData, setLoading);
-     async function fetchData() {
-      try {
-        const response = await fetch(
-          import.meta.env.VITE_BASE_URL + endPoints.getUserPost(getUserId()),
-          {
-            signal: abortController.signal,
-          },
-        );
-        if (response.status >= 400) {
-          throw new Error("Server Error");
-        }
-        const data = await response.json();
-        setData(data.posts);
-        console.log(data.posts);
-        setLoading(false);
-      } catch (error) {
-        console.log(error);
-      }
-    }
-
-    fetchData();
-
-    return () => {
-      abortController.abort();
-    };
-  }, []);*/
+  
 
   return (
     <main className={styles["container"]}>
