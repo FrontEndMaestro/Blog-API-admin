@@ -44,8 +44,7 @@ async function deletePost(postId, data, setData) {
       {
         method: "DELETE",
         headers: {
-          Authorization:
-            `Bearer ${getJwt()}`,
+          Authorization: `Bearer ${getJwt()}`,
         },
       },
     );
@@ -54,6 +53,7 @@ async function deletePost(postId, data, setData) {
     if (response.status == 200) {
       let newData = data.filter((post) => post.id != postId);
       console.log(newData);
+      setData(newData);
     }
   } catch (error) {
     console.log(error);
