@@ -1,0 +1,64 @@
+.comment {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid black;
+  padding: 10px 20px;
+  border-radius: 10px;
+  row-gap: 10px;
+  width: 100%;
+}
+.comment > header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.comment > p,
+.comment > footer {
+  align-self: flex-start;
+}
+
+.comment footer {
+  display: flex;
+  column-gap: 10px;
+}
+
+.comment > p {
+  padding: 3px;
+}
+
+article > textarea {
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+footer > button:hover {
+  scale: 1.2;
+  cursor: pointer;
+}
+
+footer > button {
+  padding: 0;
+  margin: 0;
+  border: none;
+  outline: none;
+  transition: all 0.2s ease-out;
+  background: none;
+}
+
+footer > button:first-child > svg {
+  color: rgb(85, 85, 217);
+}
+
+footer > button:last-child > svg {
+  color: rgb(245, 69, 69);
+}
+
+.link {
+  color: rgb(72, 72, 143);
+  text-decoration: none;
+  transition: all 0.1s linear;
+}
+.link:hover {
+  cursor: pointer;
+  scale: 1.1;
+}
