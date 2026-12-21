@@ -8,7 +8,7 @@ function storeJwt(jwt) {
 }
 
 function getJwt() {
-  return localStorage.getItem("token");
+  return localStorage.getItem("token")||null;
 }
 
 function clearJwt() {
@@ -25,7 +25,7 @@ function storeUserId(userId) {
 }
 
 function getUserId() {
-  return localStorage.getItem("userId");
+  return localStorage.getItem("userId") || null;
 }
 
 export { storeJwt, getJwt, clearJwt, storeUserId, getUserId };
