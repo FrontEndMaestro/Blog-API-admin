@@ -1,64 +1,117 @@
 .comment {
   display: flex;
   flex-direction: column;
-  border: 2px solid black;
-  padding: 10px 20px;
-  border-radius: 10px;
+  background-color: white;
+  border: 2px solid rgb(200, 200, 200);
+  padding: 18px 22px;
+  border-radius: 14px;
   row-gap: 10px;
   width: 100%;
+  text-align: left;
 }
+
 .comment > header {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
 }
 
-.comment > p,
-.comment > footer {
-  align-self: flex-start;
-}
-
-.comment footer {
-  display: flex;
-  column-gap: 10px;
+.comment > header time {
+  font-size: 0.8rem;
+  color: rgb(101, 101, 101);
+  white-space: nowrap;
 }
 
 .comment > p {
-  padding: 3px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgb(40, 40, 40);
 }
 
-article > textarea {
-  padding-left: 3px;
-  padding-right: 3px;
+.comment > textarea {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  border: 1px solid rgb(200, 200, 200);
+  border-radius: 8px;
+  background-color: #f7f7f5;
+  resize: vertical;
+  outline: none;
 }
 
-footer > button:hover {
-  scale: 1.2;
-  cursor: pointer;
+.comment > textarea:focus {
+  border-color: black;
+  background-color: white;
 }
 
-footer > button {
+.comment > footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.comment > footer > button {
   padding: 0;
   margin: 0;
   border: none;
   outline: none;
   transition: all 0.2s ease-out;
   background: none;
+  color: rgb(101, 101, 101);
+  display: inline-flex;
+  align-items: center;
 }
 
-footer > button:first-child > svg {
-  color: rgb(85, 85, 217);
+.comment > footer > button:hover {
+  scale: 1.15;
+  cursor: pointer;
 }
 
-footer > button:last-child > svg {
+.comment > footer > button:first-child > svg:hover {
+  color: rgb(79, 79, 245);
+}
+
+.comment > footer > button:last-child > svg:hover {
   color: rgb(245, 69, 69);
 }
 
-.link {
-  color: rgb(72, 72, 143);
-  text-decoration: none;
-  transition: all 0.1s linear;
+.comment > footer > .save-btn {
+  background-color: black;
+  color: white;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  border-radius: 5px;
 }
+
+.comment > footer > .save-btn:hover {
+  scale: 1.05;
+}
+
+.comment > footer > .cancel-btn {
+  border: 1px solid rgb(200, 200, 200);
+  color: rgb(65, 65, 65);
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  border-radius: 5px;
+}
+
+.comment > footer > .cancel-btn:hover {
+  scale: 1.05;
+  border-color: black;
+  color: black;
+}
+
+.link {
+  color: rgb(25, 25, 25);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.15s ease-out;
+}
+
 .link:hover {
-  cursor: pointer;
-  scale: 1.1;
+  text-decoration: underline;
+  color: rgb(79, 79, 245);
 }

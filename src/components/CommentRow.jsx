@@ -52,13 +52,19 @@ function CommentRow({ comment, data, setData, blogDisplay }) {
         {editState == true ? (
           <>
             <button
+              className={styles["save-btn"]}
               onClick={() =>
                 updateComment(newText, setEditState, comment, setData, data)
               }
             >
               Save
             </button>
-            <button onClick={() => setEditState(false)}>Cancel</button>
+            <button
+              className={styles["cancel-btn"]}
+              onClick={() => setEditState(false)}
+            >
+              Cancel
+            </button>
           </>
         ) : (
           <>
