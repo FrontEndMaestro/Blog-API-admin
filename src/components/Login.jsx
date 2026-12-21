@@ -1,9 +1,10 @@
-import { useContext } from "react";
+import { useNavigate } from "react-router";
 import endPoints from "../api/config";
 import { storeJwt, storeUserId } from "../api/localStorage";
-import { useOutletContext } from "react-router";
+import styles from "../styles/login.module.css";
 
 function Login() {
+  const navigate = useNavigate();
   async function logIn(e) {
     e.preventDefault();
     const form = new FormData(e.target);
@@ -24,6 +25,7 @@ function Login() {
         storeUserId(responseObject.userId);
 
         console.log("user id is", responseObject.userId);
+        navigate("/");
       }
     } catch (error) {
       console.log(error);
@@ -31,7 +33,9 @@ function Login() {
   }
 
   return (
-    <>
+    <section className={styles["section"]}>
+      <h1 className={styles["heading"]}>Yomu</h1>
+      <h2 className={styles["second-heading"]}>Login to your account</h2>
       <form onSubmit={logIn}>
         <label htmlFor="email">Email</label>
         <input type="email" name="email" id="email" />
@@ -39,7 +43,7 @@ function Login() {
         <input type="password" name="password" id="password" />
         <button type="submit">Log in</button>
       </form>
-    </>
+    </section>
   );
 }
 
