@@ -1,18 +1,19 @@
 import { useEffect, useState } from "react";
 import styles from "../styles/posts.module.css";
-import endPoints from "../api/config";
 import { PostRow } from "./PostRow";
-import { Link } from "react-router";
-import { getJwt, getUserId } from "../api/localStorage";
-import { Login } from "./Login";
+import { Link, useLoaderData } from "react-router";
+
+import fetchData from "../api/fetchPosts";
 
 function Posts() {
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const postData = useLoaderData();
+  const [data, setData] = useState(postData);
+  // const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  /* useEffect(() => {
     const abortController = new AbortController();
-    async function fetchData() {
+    fetchData(abortController, setData, setLoading);
+     async function fetchData() {
       try {
         const response = await fetch(
           import.meta.env.VITE_BASE_URL + endPoints.getUserPost(getUserId()),
@@ -37,7 +38,7 @@ function Posts() {
     return () => {
       abortController.abort();
     };
-  }, []);
+  }, []);*/
 
   return (
     <main className={styles["container"]}>
@@ -55,32 +56,28 @@ function Posts() {
         </Link>
       </header>
 
-      {loading ? (
-        <p>...loading</p>
-      ) : (
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Title</th>
-              <th scope="col">Status</th>
-              <th scope="col">Date Published</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.map((post) => {
-              return (
-                <PostRow
-                  key={post.id}
-                  post={post}
-                  data={data}
-                  setData={setData}
-                ></PostRow>
-              );
-            })}
-          </tbody>
-        </table>
-      )}
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Status</th>
+            <th scope="col">Date Published</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((post) => {
+            return (
+              <PostRow
+                key={post.id}
+                post={post}
+                data={data}
+                setData={setData}
+              ></PostRow>
+            );
+          })}
+        </tbody>
+      </table>
     </main>
   );
 }
