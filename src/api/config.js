@@ -13,8 +13,10 @@ const endPoints = {
   updateUser: (userId) => `users/${userId}`,
   createComment: (postId) => `posts/${postId}/comments/`,
   getPostComments: (postId) => `posts/${postId}/comments`,
-  updateComment: (commentId) => `comments/ ${commentId}`,
+  updateComment: (commentId) => `comments/${commentId}`,
   likeComment: (commentId) => `comments/${commentId}/like`,
+  getUserComments: (userId) => `users/${userId}/comments/`,
+  deleteComment: (commentId) => `comments/${commentId}`,
 };
 
 export default endPoints;
