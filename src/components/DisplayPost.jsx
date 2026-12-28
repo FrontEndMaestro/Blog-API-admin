@@ -1,5 +1,5 @@
-import {  useParams } from "react-router";
-import { Fragment, useEffect, useState } from "react";
+import { Link, useParams } from "react-router";
+import { useEffect, useState } from "react";
 import endPoints from "../api/config";
 import styles from "../styles/displayPost.module.css";
 import { CommentRow } from "./CommentRow";
@@ -45,11 +45,13 @@ function DisplayPost() {
 
   console.log("comments in state are", comments);
 
-  if (!post) return "loading";
-  console.log("post is", post);
+  if (!post) return <p className={styles["loading"]}>Loading post...</p>;
 
   return (
-    <>
+    <main className={styles["page"]}>
+      <Link to="/comments" className={styles["back-link"]}>
+        Back to Comments
+      </Link>
       <article className={styles["main-content"]}>
         <header>
           <h1>{post.title}</h1>
@@ -64,22 +66,23 @@ function DisplayPost() {
             </span>
           </div>
         </header>
-        <hr />
-        <img src={post.pictureUrl} alt="" className={styles["main-pic"]} />
+        <hr className={styles["divider"]} />
+        {post.pictureUrl && (
+          <img src={post.pictureUrl} alt="" className={styles["main-pic"]} />
+        )}
         <section className={styles["text"]}>
           <div dangerouslySetInnerHTML={{ __html: post.text }}></div>
         </section>
 
-        <hr className={styles.line} />
+        <hr className={styles["divider"]} />
         <section className={styles["comment-section"]}>
-          <h1>Comments</h1>
+          <h2>Comments</h2>
           {loading == true ? (
-            <h1>Loading...</h1>
+            <p className={styles["empty"]}>Loading...</p>
           ) : comments.length === 0 ? (
-            <h1>No Comments</h1>
+            <p className={styles["empty"]}>No comments yet.</p>
           ) : (
             comments.map((comment) => {
-              console.log(comment);
               if (comment.id == commentId) {
                 return (
                   <CommentRow
@@ -93,25 +96,28 @@ function DisplayPost() {
               }
 
               return (
-                <Fragment key={comment.id}>
-                  <article className={styles["container"]}>
-                    <header>
-                      <h3>{comment.author.name}</h3>
-                      <p>{new Date(comment.createdAt).toLocaleDateString()}</p>
-                    </header>
+                <article key={comment.id} className={styles["container"]}>
+                  <header>
+                    <h3>{comment.author.name}</h3>
+                    <p>
+                      {new Intl.DateTimeFormat("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      }).format(new Date(comment.createdAt))}
+                    </p>
+                  </header>
 
-                    <div className={styles["wrapper"]}>
-                      <p>{comment.text}</p>
-                    </div>
-                  </article>
-                  <hr />
-                </Fragment>
+                  <div className={styles["wrapper"]}>
+                    <p>{comment.text}</p>
+                  </div>
+                </article>
               );
             })
           )}
         </section>
       </article>
-    </>
+    </main>
   );
 }
 

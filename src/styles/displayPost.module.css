@@ -1,176 +1,159 @@
-hr {
-  border-color: rgb(255 255 255 / 20%);
-  margin: 10px auto !important;
+.page {
+  width: min(760px, 92%);
+  margin: 0 auto;
+  padding: 36px 0 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: left;
+}
+
+.back-link {
+  align-self: flex-start;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgb(65, 65, 65);
+  border: 1px solid rgb(200, 200, 200);
+  background-color: white;
+  padding: 6px 14px;
+  border-radius: 5px;
+  transition: all 0.2s ease-out;
+}
+
+.back-link:hover {
+  border-color: black;
+  color: black;
 }
 
 .main-content {
-  width: 50%;
-  display: flex;
-  margin-left: auto;
-  margin-right: auto;
-  margin-bottom: 20px;
-  flex-direction: column;
-  align-items: center;
-}
-
-.comment-section {
-  width: 50%;
-  display: flex;
-  justify-content: center;
-  margin-left: auto;
-  margin-right: auto;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  margin-top: 20px;
-  margin-bottom: 20px;
-}
-
-header > h1 {
-  font-size: 40px;
-  font-weight: 800;
-}
-
-.header-wrapper {
-  display: flex;
-  gap: 25px;
-}
-
-.header-wrapper > h2 {
-  font-size: 14px;
-  font-weight: 400;
-}
-
-.header-wrapper > span {
-  font-size: 12px;
-  color: rgb(82, 82, 82);
-  line-height: 21px;
-}
-
-.header-wrapper {
-  margin-top: 20px;
-}
-
-.main-content > hr {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-hr:has(+ .comment-section) {
-  width: 70%;
+.main-content>header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.text {
-  margin-top: 40px;
-  margin-bottom: 40px;
+
+.main-content>header>h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: rgb(20, 20, 20);
 }
 
-hr {
-  background-color: rgb(224, 223, 223);
+.header-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-.add-comment {
-  display: inline-flex;
-  flex-direction: row;
-  transition: all 0.2s ease-in-out;
+.header-wrapper>h2 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(45, 45, 45);
 }
 
-.add-comment > * {
-  margin: 0;
-  border-radius: 0;
-  transition: all 0.2s ease-out;
+.header-wrapper>span {
+  font-size: 0.8rem;
+  color: rgb(101, 101, 101);
+}
+
+.divider {
+  width: 100%;
   border: none;
-}
-
-.add-comment:hover {
-  scale: 1.1;
-}
-
-.add-comment > input {
-  margin: 0;
+  border-top: 1px solid rgb(210, 209, 209);
 }
 
 .main-pic {
-  height: auto;
-  max-width: 100%;
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgb(210, 209, 209);
+}
+
+.text {
+  padding: 8px 0 16px;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgb(35, 35, 35);
+}
+
+
+.text p+p {
+  margin-top: 14px;
+}
+
+.comment-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 8px;
+  padding-bottom: 20px;
+}
+
+
+.comment-section>h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: rgb(25, 25, 25);
+}
+
+
+.empty {
+  color: rgb(101, 101, 101);
+  font-size: 0.9rem;
 }
 
 .container {
-  width: 70%;
-}
-
-.container > header {
+  width: 100%;
+  background-color: white;
+  border: 1px solid rgb(210, 209, 209);
+  border-radius: 12px;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
-  align-items: start;
-  gap: 0px;
-  margin-bottom: 15px;
-  padding-left: 10px;
+  gap: 8px;
 }
 
-header > * {
-  font-size: 15px;
-}
 
-header > p {
-  font-size: 10px;
-  line-height: 1;
-}
-
-.wrapper {
-  text-align: left;
-  border: 1px solid rgb(224, 224, 224);
-  border-radius: 10px;
-  padding: 10px 20px;
+.container>header {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
 }
 
-.wrapper > p {
-  text-align: start;
-  font-size: 14px;
-}
-
-.like-container {
-  display: flex;
-}
-
-.like-btn {
-  outline: none;
-  border: none;
-  display: flex;
-  align-items: center;
-  padding: 0;
-  background-color: inherit;
-}
-
-.like-container span {
-  line-height: 30px;
-  font-size: 12px;
-  width: 10px;
-}
-
-.like-container svg {
-  height: 20px;
-  transition: all 0.2s ease-in-out;
-}
-
-hr {
-  width: 100%;
-}
-
-.like-btn:hover > svg {
-  cursor: pointer;
-  transform: scale(1.2);
-}
-
-.like-btn:active > svg {
-  fill: rgb(255, 72, 103);
-  color: rgb(255, 72, 103);
-}
-
-.svg-filled {
-  fill: rgb(255, 72, 103);
-  color: rgb(255, 72, 103);
+.container>header>h3 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: rgb(30, 30, 30);
 }
 
 
+.container>header>p {
+  font-size: 0.78rem;
+  color: rgb(101, 101, 101);
+}
+
+
+.wrapper>p {
+  text-align: left;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgb(50, 50, 50);
+}
+
+
+.loading {
+  margin: auto;
+  color: rgb(101, 101, 101);
+  font-size: 0.95rem;
+}
