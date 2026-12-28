@@ -30,6 +30,7 @@ header > button:hover {
 .content-wrapper {
   display: flex;
   height: 100%;
+  flex-direction: row;
 }
 
 .content-wrapper > section {
